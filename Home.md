@@ -1,1 +1,2 @@
-[Here's a list of big missing pieces.](https://github.com/mikeconley/thunderbird-ensemble/wiki/Big-Missing-Pieces)
+* [Here's a list of big missing pieces.](https://github.com/mikeconley/thunderbird-ensemble/wiki/Big-Missing-Pieces)
+* [FAQ](https://github.com/mikeconley/thunderbird-ensemble/wiki/FAQ)
