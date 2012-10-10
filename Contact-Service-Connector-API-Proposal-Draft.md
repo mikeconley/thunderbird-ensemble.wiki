@@ -20,7 +20,8 @@ class {
 
 To be implemented in order to connect to external contact services.
 
-```class {
+```
+class {
   (constructor): function(aKey, aInittedContactRecordsDBA);
   attribute boolean connected
   attribute boolean writable
