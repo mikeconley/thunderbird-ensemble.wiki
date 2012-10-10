@@ -39,7 +39,8 @@ To be implemented in order to connect to external contact services.
   static boolean attribute shouldPoll
   static attribute defaultPrefs;
   static boolean attribute isSingleton;
-}```
+}
+```
 
 ## Callback Objects
 
