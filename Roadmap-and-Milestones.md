@@ -27,6 +27,7 @@ _Beyond importing via the debug tab, we're still read-only for now._
     * The contact tag selector
     * The contact display pane (read-only)
     * Multi-contact display pane (read-only)
+* Iterate on the external contact provider connector API with the community, and come up with a solid specification.
 
 ## 0.3.1
 
