@@ -84,3 +84,28 @@ Now we need to modify Thunderbird to accept Ensemble, and its asynchronous goodn
 * Auto-completion in Composer
 * Thread pane From and Recipient column
 * [Other stuff from this list, under the integration subheading.](https://github.com/mikeconley/thunderbird-ensemble/wiki/Big-Missing-Pieces)
+
+## 0.7
+
+* Fixups and polish
+* Testing release for wide audience!
+
+## 0.8
+
+* Fixups and polish
+* Do any UI reiteration here.
+* Testing release for wide audience!
+
+## 0.9
+
+* Fixups and polish
+* Do any UI reiteration here.
+* Testing release for wide audience!
+
+## 1.0
+
+* Major release!
+
+## 1.1
+
+* Begin preparation for merging in to core
