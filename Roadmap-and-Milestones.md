@@ -22,11 +22,11 @@ Now, we need to make it prettier. We need to take the data and feedback we've co
 _Beyond importing via the debug tab, we're still read-only for now._
 
 * Take eventual design from [Ensemble UI Mocking project](https://github.com/mikeconley/ensemble-ui-mock/), and implement the following parts:
-** The search input, with very basic searching on names and email addresses to start.
-** The contact list
-** The contact tag selector
-** The contact display pane (read-only)
-** Multi-contact display pane (read-only)
+    * The search input, with very basic searching on names and email addresses to start.
+    * The contact list
+    * The contact tag selector
+    * The contact display pane (read-only)
+    * Multi-contact display pane (read-only)
 
 ## 0.3.1
 
