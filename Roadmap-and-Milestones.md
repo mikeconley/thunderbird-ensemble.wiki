@@ -17,11 +17,11 @@ This milestone's purpose is to show that it is possible to construct and test a 
 
 In 0.1, we showed that we can display 500 fake contacts. It wasn't pretty, but it proved our point.
 
-Now, we need to make it prettier. We need to take the data and feedback we've collected from the mock-up experiment, and implement the foundational bits of the design.
+Now, we need to make it prettier. We need to take the data and feedback we've collected from [the mock-up experiment](https://github.com/mikeconley/ensemble-ui-mock/), and implement the foundational bits of the design.
 
 _Beyond importing via the debug tab, we're still read-only for now._
 
-* Take eventual design from Ensemble UI Mocking project, and implement the following parts:
+* Take eventual design from [Ensemble UI Mocking project](https://github.com/mikeconley/ensemble-ui-mock/), and implement the following parts:
 ** The search input, with very basic searching on names and email addresses to start.
 ** The contact list
 ** The contact tag selector
@@ -79,15 +79,17 @@ It's time to start writing to the contacts database. This one is a biggie.
 
 ## 0.6
 
-Now we need to modify Thunderbird to accept Ensemble, and its asynchronous goodness.
+Now we need to modify Thunderbird to accept Ensemble, and its asynchronous goodness. This majority of the changes will likely be to add hooks for the add-on in core.
 
 * Auto-completion in Composer
 * Thread pane From and Recipient column
+* Gloda!
 * [Other stuff from this list, under the integration subheading.](https://github.com/mikeconley/thunderbird-ensemble/wiki/Big-Missing-Pieces)
 
 ## 0.7
 
 * Fixups and polish
+* Make search more powerful
 * Testing release for wide audience!
 
 ## 0.8
