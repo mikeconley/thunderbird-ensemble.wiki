@@ -67,7 +67,7 @@ _We're still read-only for now._
 
 ## 0.5
 
-It's time to start writing to the contacts database. This one is the biggie.
+It's time to start writing to the contacts database. This one is a biggie.
 
 * Implement Awesome Field
 * Implement targeted saving (can optionally save a contact to one or more connected services)
