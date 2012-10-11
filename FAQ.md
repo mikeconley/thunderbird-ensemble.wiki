@@ -10,6 +10,16 @@ The plan is to use almost 100% HTML. There will have to be a little bit of XUL i
 
 Communication between the chrome UI layer and the underlying HTML will likely be via message passing a la postMessage.
 
+### XUL is amazing for to be expanded by add-ons… I don’t feel much enthusiast by the selected html approach for the front-end.
+
+XUL is nice for add-ons, but it has some very serious drawbacks:
+
+XUL is simply not as well known as HTML. (Check out how many StackOverflow articles have been tagged with XUL)[http://stackoverflow.com/questions/tagged/xul].  (Compare that to how many StackOverflow articles have been tagged with HTML.)[http://stackoverflow.com/questions/tagged/html].  Remember that I'm really going to need help on this, which means that I want to make it easy for new contributors to hack on it. Favoring HTML over XUL greatly lowers the barrier to entry, and also allows web developers to use familiar libraries like jQuery.
+
+Also, unless I'm greatly mistaken, XUL takes a completely different code path than HTML. Gecko's HTML parser is heavily, heavily optimized. XUL's is not. This means faster performance, and better responsiveness.
+
+I agree that XUL is excellent for add-ons because of overlays. My goal with Ensemble is to include enough hooks for developers to inject the elements they need within the HTML (once those needs are discovered).
+
 ### How do you envision adding more tags to a contact? I feel like that'll be the most confusing aspect (and it isn't mocked up, as far as I could tell). Also, there's no list of tags for each contact?
 
 We will, of course, list the tags per contact.
