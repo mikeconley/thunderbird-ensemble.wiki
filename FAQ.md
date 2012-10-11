@@ -14,7 +14,7 @@ Communication between the chrome UI layer and the underlying HTML will likely be
 
 XUL is nice for add-ons, but it has some very serious drawbacks:
 
-XUL is simply not as well known as HTML. [Check out how many StackOverflow articles have been tagged with XUL](http://stackoverflow.com/questions/tagged/xul).  [Compare that to how many StackOverflow articles have been tagged with HTML](http://stackoverflow.com/questions/tagged/html.  Remember that I'm really going to need help on this, which means that I want to make it easy for new contributors to hack on it. Favoring HTML over XUL greatly lowers the barrier to entry, and also allows web developers to use familiar libraries like jQuery.
+XUL is simply not as well known as HTML. [Check out how many StackOverflow articles have been tagged with XUL](http://stackoverflow.com/questions/tagged/xul). [Compare that to how many StackOverflow articles have been tagged with HTML](http://stackoverflow.com/questions/tagged/html).  Remember that I'm really going to need help on this, which means that I want to make it easy for new contributors to hack on it. Favoring HTML over XUL greatly lowers the barrier to entry, and also allows web developers to use familiar libraries like jQuery.
 
 Also, unless I'm greatly mistaken, XUL takes a completely different code path than HTML. Gecko's HTML parser is heavily, heavily optimized. XUL's is not. This means faster performance, and better responsiveness.
 
