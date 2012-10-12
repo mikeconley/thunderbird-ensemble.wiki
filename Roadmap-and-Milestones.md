@@ -39,11 +39,12 @@ This is a lot of stuff to do, so I'm breaking this work up over two releases.
 
 _We're still read-only for now._
 
+* Implement tagging mechanism
 * Implement CardDAV connector, and target / test with the following servers:
-** Google Contacts
-** Zimbra
-** SOGo
-** _More? Linagora's new CardDAV implementation for OBM?_
+    * Google Contacts
+    * Zimbra
+    * SOGo
+    * _More? Linagora's new CardDAV implementation for OBM?_
 * Implement LDAP connector via js-ctypes and OpenLDAP library.
 * Implement basic UI to manage instances of these connectors
 
