@@ -46,6 +46,8 @@ _We're still read-only for now._
     * Zimbra
     * SOGo
     * SabreDAV
+    * Davical
+    * Radicale
     * _More? Linagora's new CardDAV implementation for OBM?_
 * Implement basic UI to manage instances of these connectors
 
