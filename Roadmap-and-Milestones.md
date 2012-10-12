@@ -45,6 +45,7 @@ _We're still read-only for now._
     * Google Contacts
     * Zimbra
     * SOGo
+    * SabreDAV
     * _More? Linagora's new CardDAV implementation for OBM?_
 * Implement basic UI to manage instances of these connectors
 
