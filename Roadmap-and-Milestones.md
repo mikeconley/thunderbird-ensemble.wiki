@@ -40,12 +40,12 @@ This is a lot of stuff to do, so I'm breaking this work up over two releases.
 _We're still read-only for now._
 
 * Implement tagging mechanism
+    * Ensure that the mapping of external groups to tags works properly
 * Implement CardDAV connector, and target / test with the following servers:
     * Google Contacts
     * Zimbra
     * SOGo
     * _More? Linagora's new CardDAV implementation for OBM?_
-* Implement LDAP connector via js-ctypes and OpenLDAP library.
 * Implement basic UI to manage instances of these connectors
 
 ## 0.3.2
@@ -55,7 +55,7 @@ Continuing the work from 0.3.1....
 _We're still read-only for now._
 
 * Implement System Address Book connector via ContactsAPI (conditional upon the WebAPI group getting ContactsAPI connected to the system address books...failing that, we might have to do it for them.)
-* Ensure that the mapping of external groups to tags works properly
+* Implement LDAP connector via js-ctypes and OpenLDAP library.
 * Refine and polish connector management UI
 
 ## 0.4
