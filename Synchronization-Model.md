@@ -32,7 +32,7 @@ I'm making the following assumptions:
 * I think it's safe to say that if somebody is interested in syncing, that means they have contacts spread out over one or more contact providers.
 * Those different places might represent contacts, and collections of contacts differently from one another.
 * Thunderbird will do its best to make sure that when a user saves a contact with Ensemble, the fields in that contact will be written to the corresponding records for each contact provider.
-** It is the responsibility of the connector to make sure the fields that Ensemble sends "make sense" for the contact provider. *Dropping a field that a contact provider cannot contain is preferable over trying to shoe-horn it in with hacks.*
+    * It is the responsibility of the connector to make sure the fields that Ensemble sends "make sense" for the contact provider. *Dropping a field that a contact provider cannot contain is preferable over trying to shoe-horn it in with hacks.*
 * Ensemble is not going to transparently try to equalize all contact records across each contact provider. Ensemble will support having records exist in one contact provider, without needing corresponding records to exist in all of the other contact providers.
 
 ## When does sync need to happen?
