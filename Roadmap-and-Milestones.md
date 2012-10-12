@@ -78,7 +78,7 @@ It's time to start writing to the contacts database. This one is a biggie.
 * Allow user to add and remove tags from single and multiple contacts
 * Allow user to create a new contact
 * Create contacts tag for the user's identities
-** Automatically create contacts for the user's identities
+    * Automatically create contacts for the user's identities
 
 ## 0.6
 
