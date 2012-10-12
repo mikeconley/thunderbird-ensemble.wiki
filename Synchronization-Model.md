@@ -35,6 +35,8 @@ I'm making the following assumptions:
     * It is the responsibility of the connector to make sure the fields that Ensemble sends "make sense" for the contact provider. *Dropping a field that a contact provider cannot contain is preferable over trying to shoe-horn it in with hacks.*
 * Ensemble is not going to transparently try to equalize all contact records across each contact provider. Ensemble will support having records exist in one contact provider, without needing corresponding records to exist in all of the other contact providers.
 
+[[/images/irregular-collections.png]]
+
 ## When does sync need to happen?
 
 ## Walk me through a sync
