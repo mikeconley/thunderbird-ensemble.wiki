@@ -2,3 +2,4 @@
 * [Here's a list of big missing pieces.](/Big-Missing-Pieces)
 * [FAQ](/FAQ)
 * [Synchronization Model](/Synchronization-Model)
+* [About Tags](/About-Tags)
