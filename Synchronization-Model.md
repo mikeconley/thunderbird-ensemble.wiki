@@ -69,6 +69,6 @@ For (1), the sync operation is simply to pull in the records that the contact pr
 
 For (4), this does not actually write anything to the now unregistered contact provider. It just means that the unique tag for that contact provider is removed from any of the contacts that were tagged with it. That change of tags could then trigger a sync operation if those contacts are tagged to other contact providers.
 
-Tags are pretty to all of this. They're so important that they might deserve their own wiki page.
+Tags are pretty to all of this. They're so important that they might deserve [their own wiki page](/About-Tags).
 
 ## Walk me through a sync
