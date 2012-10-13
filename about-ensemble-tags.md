@@ -1,0 +1,1 @@
+Tags are a critically important part of how Ensemble organizes and synchronizes contacts.
