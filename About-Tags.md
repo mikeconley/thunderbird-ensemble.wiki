@@ -26,8 +26,12 @@ There will also likely be system-managed tags. The only one I've come up with ri
 
 They're equivalent. Users should be able to send mail to all contacts with a particular tag. The user should be able to specify rules for each tag - for example, "write with BCC".
 
+When importing contacts from the old address book, the old mailing lists and sub-address books structure will be converted into our notion of "tags".  So, each individual address book will have a tag each.  Each mailing list will also have a tag each.
+
 ## How are tags related to mailing lists or groups that exist in contact providers?
 
-Google Contacts has a notion of groups. The System Address Book often has a notion of groups as well. Thunderbird's current address book certainly has a notion of groups (both on the address book and mailing list level).
+Google Contacts has a notion of groups. The System Address Book often has a notion of groups as well. 
 
 So how is that related to tags?
+
+
