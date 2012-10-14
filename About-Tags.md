@@ -33,5 +33,3 @@ When importing contacts from the old address book, the old mailing lists and sub
 Google Contacts has a notion of groups. The System Address Book often has a notion of groups as well. 
 
 So how is that related to tags?
-
-
