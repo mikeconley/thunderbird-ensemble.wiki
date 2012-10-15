@@ -28,7 +28,7 @@ _Beyond importing via the debug tab, we're still read-only for now._
     * The contact display pane (read-only)
     * Multi-contact display pane (read-only)
 * Iterate on the external contact provider connector API with the community, and come up with a solid specification.
-** Convert the Thunderbird Mork Connector to implement this API.
+    * Convert the Thunderbird Mork Connector to implement this API.
 
 ## 0.3.1
 
