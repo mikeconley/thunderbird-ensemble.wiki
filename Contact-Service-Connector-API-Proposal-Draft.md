@@ -26,7 +26,7 @@ class {
   attribute boolean connected
   attribute boolean writable
   attribute boolean supportsGroups
-  connect: function(aConnectCbObj);
+  testConnection: function(aTestConnectCbObj);
   importAll: function(aImportCbObj);
   performSync: function(aPerformSyncCbObj, [optional] aContactIDArray,
                         [optional] aTagIDArray);
@@ -56,6 +56,14 @@ aSyncCbObj = {
 ```
 
 ```
+aTestConncetionCbObj = {
+  onSuccess: function(),
+  onError: function(aReason),
+  [optional]: onComplete: function(),
+}
+```
+
+```
 aImportCbObj = {
   onSuccess: function(aRecords, aTags),
   onError: function(aReason),
@@ -76,30 +84,4 @@ aPerformSyncCbObj = {
   onError: function(aReason),
   [optional] onComplete: function(),
 }
-```
-
-
-
-## Example usage
-
-### Importing
-```
-let provider = new GoogleContactsConnector("account1");
-
-let onSuccessfulConnect = function() {
-  provider.importAll({
-    onSuccess: function(aRecords, aTags) {
-    },
-    onError: function(aReason) {
-    }
-  });
-}
-
-provider.connect({
-  onSuccess: onSuccessfulConnect,
-  onError: function(aReason) {
-    // ... Handle a problem.
-  }
-});
-
 ```
