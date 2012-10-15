@@ -10,7 +10,7 @@ class {
   getConnectorClasses();
   getConnectors();
   getConnector(aAccountKey)
-  accountKey createNewConnector(aParams);
+  accountKey createNewConnector(id, aParams);
   saveConnectorParams(aAccountKey, aParams);
   removeConnector(accountKey);
 }
@@ -23,20 +23,22 @@ To be implemented in order to connect to external contact services.
 ```
 class {
   (constructor): function(aKey, aInittedContactRecordsDBA, aSyncCbObj);
-  attribute boolean connected
-  attribute boolean writable
-  attribute boolean supportsGroups
-  attribute string createConnectionURI
-  attribute string managementURI
-  attribute boolean attribute isSyncable
-  attribute boolean attribute shouldPoll
-  attribute object defaultPrefs;
+  attribute boolean connected;
+  attribute boolean writable;
+  attribute boolean supportsGroups;
+  attribute boolean attribute isSyncable;
+  attribute boolean attribute shouldPoll;
   testConnection: function(aTestConnectCbObj);
   importAll: function(aImportCbObj);
   performSync: function(aPerformSyncCbObj, [optional] aContactIDArray,
                         [optional] aTagIDArray);
   // Statics
-  static boolean attribute isSingleton;
+  static attribute boolean isSingleton;
+  static attribute string iconURL;
+  static attribute string serviceName;
+  static attribute string createConnectionURI;
+  static attribute string managementURI;
+  static attribute object defaultPrefs;
 }
 ```
 
