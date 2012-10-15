@@ -47,8 +47,8 @@ _We're still read-only for now._
     * Zimbra
     * SOGo
     * SabreDAV
-    * Davical
-    * Radicale
+    * *Davical*
+    * *Radicale*
     * _More? Linagora's new CardDAV implementation for OBM?_
 * Implement basic UI to manage instances of these connectors
 
@@ -59,7 +59,9 @@ Continuing the work from 0.3.1....
 _We're still read-only for now._
 
 * Implement System Address Book connector via ContactsAPI (conditional upon the WebAPI group getting ContactsAPI connected to the system address books...failing that, we might have to do it for them.)
-* Implement LDAP connector via js-ctypes and OpenLDAP library.
+* Implement LDAP connector
+    * Possibly via OpenLDAP and js-ctypes.
+    * Alternatively, we could use Thunderbirds LDAP library. We need to determine what the long-term plans are here.
 * Refine and polish connector management UI
 
 ## 0.4
