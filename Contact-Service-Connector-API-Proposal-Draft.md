@@ -5,8 +5,8 @@ Pay no attention to this for now. Just some thoughts here that I haven't fully o
 To be used by externals for registration and pref management.
 ```
 class {
-  registerConnectorClass(id, aConnectorClass);
-  unregisterConnectorClass(id);
+  registerConnectorClass(aConnectorClass);
+  unregisterConnectorClass(aConnectorClass);
   getConnectorClasses();
   getConnectors();
   getConnector(aAccountKey)
@@ -39,7 +39,7 @@ class {
   static attribute string createConnectionURI;
   static attribute string managementURI;
   static attribute object defaultPrefs;
-  static attribute string serviceID;
+  static attribute string uniqueID;
 }
 ```
 
