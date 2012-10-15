@@ -33,3 +33,9 @@ When importing contacts from the old address book, the old mailing lists and sub
 Google Contacts has a notion of groups. The System Address Book often has a notion of groups as well. 
 
 So how is that related to tags?
+
+Tags in Ensemble should have the ability to be written to a user's contact providers. The user should be able to choose which contact providers that the tag will be written to.
+
+This is conditional upon the contact providers having some notion of collections or tags. We must trust the connectors to say whether or not this is the case.
+
+It should be made explicit to the user that if a tag X has been saved to a contact provider Y, then contacts tagged with X will also be tagged as belonging to Y.
