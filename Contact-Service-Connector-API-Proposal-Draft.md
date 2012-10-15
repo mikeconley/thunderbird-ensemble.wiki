@@ -48,14 +48,14 @@ class {
 ```
 aSyncCb = {
   onSyncComplete: function(aConnector, aAdded, aChanged, aRemoved)
-};
+}
 ```
 
 ```
 aImportCBObj = {
   onSuccess: function(aRecords, aTags),
   onError: function(aReason),
-  onComplete: function(),
+  [optional] onComplete: function(),
 }
 ```
 
@@ -63,14 +63,14 @@ aImportCBObj = {
 aTagRetrievalCBObj = {
   onSuccess: function(aTags),
   onError: function(aReason),
-  onComplete: function(),
+  [optional] onComplete: function(),
 }
 ```
 
 ```
 aPerformSyncCBObj = {
   onError: function(aReason),
-  onComplete: function(),
+  [optional] onComplete: function(),
 }
 ```
 
@@ -79,7 +79,7 @@ aPerformSyncCBObj = {
 ## Example usage
 
 ### Importing
-
+```
 let provider = new GoogleContactsConnector("account1");
 
 let onSuccessfulConnect = function() {
@@ -87,36 +87,15 @@ let onSuccessfulConnect = function() {
     onSuccess: function(aRecords, aTags) {
     },
     onError: function(aReason) {
-    },
-    aComplete: function() {}
-  });
-}
-
-OR
-
-let onSuccessfulConnect = function() {
-  provider.sync({
-    onSuccess: function(aAdded, aChanged, aRemoved) {
-    },
-    onError: function(aReason) {
-    },
-    onComplete: function() {},
+    }
   });
 }
 
 provider.connect({
   onSuccess: onSuccessfulConnect,
   onError: function(aReason) {
-  },
-  onComplete: function() {
+    // ... Handle a problem.
   }
 });
 
-
-table:
--ID
--provider ID
--local ID
--Meta
--Fields
--syncData1
+```
