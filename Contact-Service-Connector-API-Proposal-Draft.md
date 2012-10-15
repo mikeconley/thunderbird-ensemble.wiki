@@ -26,9 +26,10 @@ class {
   attribute boolean connected
   attribute boolean writable
   attribute boolean supportsGroups
-  connect: function(aConnectCBObj);
-  importAll: function(aImportCBObj);
-  performSync: function([optional] aContactIDArray, [optional] aTagIDArray);
+  connect: function(aConnectCbObj);
+  importAll: function(aImportCbObj);
+  performSync: function(aPerformSyncCbObj, [optional] aContactIDArray,
+                        [optional] aTagIDArray);
 
   /** STATICS **/
 
@@ -45,14 +46,17 @@ class {
 ```
 
 ## Callback Objects
+
+The sync callback object is distinct from the perform sync callback object because some connectors do not need to be polled - they'll report additions, changes and removals instantly (the System Address Book, for example).
+
 ```
-aSyncCb = {
+aSyncCbObj = {
   onSyncComplete: function(aConnector, aAdded, aChanged, aRemoved)
 }
 ```
 
 ```
-aImportCBObj = {
+aImportCbObj = {
   onSuccess: function(aRecords, aTags),
   onError: function(aReason),
   [optional] onComplete: function(),
@@ -60,7 +64,7 @@ aImportCBObj = {
 ```
 
 ```
-aTagRetrievalCBObj = {
+aTagRetrievalCbObj = {
   onSuccess: function(aTags),
   onError: function(aReason),
   [optional] onComplete: function(),
@@ -68,7 +72,7 @@ aTagRetrievalCBObj = {
 ```
 
 ```
-aPerformSyncCBObj = {
+aPerformSyncCbObj = {
   onError: function(aReason),
   [optional] onComplete: function(),
 }
