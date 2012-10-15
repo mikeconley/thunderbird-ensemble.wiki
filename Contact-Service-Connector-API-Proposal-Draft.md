@@ -26,21 +26,16 @@ class {
   attribute boolean connected
   attribute boolean writable
   attribute boolean supportsGroups
+  attribute string createConnectionURI
+  attribute string managementURI
+  attribute boolean attribute isSyncable
+  attribute boolean attribute shouldPoll
+  attribute object defaultPrefs;
   testConnection: function(aTestConnectCbObj);
   importAll: function(aImportCbObj);
   performSync: function(aPerformSyncCbObj, [optional] aContactIDArray,
                         [optional] aTagIDArray);
-
-  /** STATICS **/
-
-  /**   UI **/
-  static attribute createConnectionURI
-  static attribute managementURI
-
-  /**   SYNCING **/
-  static boolean attribute isSyncable
-  static boolean attribute shouldPoll
-  static attribute defaultPrefs;
+  // Statics
   static boolean attribute isSingleton;
 }
 ```
