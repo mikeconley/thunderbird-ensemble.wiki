@@ -22,12 +22,13 @@ To be implemented in order to connect to external contact services.
 
 ```
 class {
-  (constructor): function(aKey, aInittedContactRecordsDBA);
+  (constructor): function(aKey, aInittedContactRecordsDBA, aSyncCbObj);
   attribute boolean connected
   attribute boolean writable
+  attribute boolean supportsGroups
   connect: function(aConnectCBObj);
   importAll: function(aImportCBObj);
-  performSync: function(aSyncCBObj, [optional] aContactIDArray);
+  performSync: function([optional] aContactIDArray, [optional] aTagIDArray);
 
   /** STATICS **/
 
@@ -44,30 +45,36 @@ class {
 ```
 
 ## Callback Objects
+```
+aSyncCb = {
+  onSyncComplete: function(aConnector, aAdded, aChanged, aRemoved)
+};
+```
 
 ```
 aImportCBObj = {
-  onSuccess: function(aRecords, aTags) {},
-  onError: function(aReason) {},
-  onComplete: function() {},
+  onSuccess: function(aRecords, aTags),
+  onError: function(aReason),
+  onComplete: function(),
 }
 ```
 
 ```
 aTagRetrievalCBObj = {
-  onSuccess: function(aTags) {},
-  onError: function(aReason) {}
-  onComplete: function() {},
+  onSuccess: function(aTags),
+  onError: function(aReason),
+  onComplete: function(),
 }
 ```
 
 ```
-aSyncCBObj = {
-  onSuccess: function(aAdded, aChanged, aRemoved) {},
-  onError: function(aReason) {},
-  onComplete: function() {},
+aPerformSyncCBObj = {
+  onError: function(aReason),
+  onComplete: function(),
 }
 ```
+
+
 
 ## Example usage
 
