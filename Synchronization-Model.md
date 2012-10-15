@@ -64,6 +64,8 @@ A sync operation can get kicked off in a few different ways:
 2. Changes are reported from a contact provider
 3. Changes are made locally to one or more contacts
 4. A contact provider is unregistered
+5. A [tag](About-Tags) is saved to a contact provider
+6. A [tag](About-Tags) is removed from a contact provider.
 
 For (1), the sync operation is simply to pull in the records that the contact provider offers. This is probably followed by an optional merge operation, which could then be followed by a local change, which might trigger yet another sync operation.
 
