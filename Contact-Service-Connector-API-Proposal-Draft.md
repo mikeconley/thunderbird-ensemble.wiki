@@ -39,6 +39,7 @@ class {
   static attribute string createConnectionURI;
   static attribute string managementURI;
   static attribute object defaultPrefs;
+  static attribute string serviceID;
 }
 ```
 
