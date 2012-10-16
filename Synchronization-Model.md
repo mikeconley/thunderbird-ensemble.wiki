@@ -73,4 +73,33 @@ For (4), this does not actually write anything to the now unregistered contact p
 
 Tags are pretty to all of this. They're so important that they might deserve [their own wiki page](About-Tags).
 
+## What happens when the user is offline?
+
+*We will keep a local cache of each contact provider's list of records to do diffing against.* Changes to be written to a contact provider will be queued until a connection is re-established.
+
 ## Walk me through a sync
+
+### Scenario 1 - First-time sync with a contact provider
+
+1. Connection is established with contact provider
+2. All records and "tag equivalents" are requested from the contact provider
+3. Ensemble writes all of those records to the local cache
+4. New local tags are created to represent the contact provider's "tag equivalents"
+5. A tag is created for the new contact provider.
+6. The contact provider tag is written to all contacts.
+7. If the connection to the contact provider allows writing, the altered records are written to the contact provider.
+
+### Scenario 2 - A contact with a single associated contact provider record is written to.
+
+1. The user makes a change to a contact, and chooses to save it to the associated record's contact provider.
+2. The local cached record X is diffed against the recently updated contact Y. This creates a diff D which, when applied to X, will make it equate Y.
+3. D is applied to X, and sent to the contact provider.
+    1. If the contact provider reports that our local cache was out of date, we update our local cache, update the contact with the new changes, and apply D on top. We will report this conflict to the user after the save completes, and let them undo the write / see the updated contact information.
+4. Report to the user that the write was successful, displaying the newly updated contact, if necessary.
+
+### Scenario 3 - A contact with several associated contact provider records is written to.
+
+1. The user makes a change to a contact, and chooses to save it to all of the associated record's contact providers.
+2. The local cached records (X_1, X_2, ..., X_N) are each diffed against the recently updated contact Y. This creates a set of diffs (D_1, D_2, ..., D_N) which, when applied to the corresponding X's, will make them equate Y.
+3. The D's are applied to the X's, and sent to each contact provider. If any contact providers (C_0, C_1, ..., C_N) report that their locally cached records was out of date, record enough information to undo this write, and then report to the user that the save was successful, but that some new things were overwritten, with the option to undo.
+6. If all write operations are successful, report this to the user, displaying the newly updated contact, if necessary.
