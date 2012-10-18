@@ -10,3 +10,13 @@ There are a few reasons:
 
 1. It's an easy way to communicate to a connector that "these are things I want to change about a record", which can be applied to cached records - *even if those cached records have been updated since the diff was created.*
 2. Easy undo - diffs are easy to invert, so it's easy to have a stack of inverted diffs to perform undo operations.
+
+[[mockup_2.png]]
+
+[[mockup_3.png]]
+
+[[mockup_4.png]]
+
+[[mockup_5.png]]
+
+[[mockup_6.png]]
