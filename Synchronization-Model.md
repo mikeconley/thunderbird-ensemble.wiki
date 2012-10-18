@@ -49,7 +49,7 @@ I'm making the following assertions:
     * It is the responsibility of the connector to make sure the fields that Ensemble sends "make sense" for the contact provider. **Dropping a field that a contact provider cannot contain is preferable over trying to shoe-horn it in with hacks.**
 * Ensemble is not going to transparently try to equalize all contact records across each contact provider. Ensemble will support having records exist in one contact provider, without needing corresponding records to exist in all of the other contact providers.
 
-[[images\unique-collections.png]]
+[[images/unique-collections.png]]
 
 * When a record is updated in one contact provider X, we should only attempt to push that change to the other providers if the user has given their explicit permission that X can push changes outwards.
     * If the user has **not** given their permission to do this, the change is brought into the local contact record from X, **but the other contact providers are not updated until the next time the contact is saved**.
