@@ -269,7 +269,7 @@ The changes callback object is distinct from the perform sync callback object be
 
 ```
 aRecordChangesCbObj = {
-  onRecordChanges: function(aConnector, aCreated, aUpdated, aDeleted)
+  onRecordChanges: function(aConnector, aCreated, aUpdated, aDeletedIDs)
 }
 ```
 
