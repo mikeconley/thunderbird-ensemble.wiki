@@ -104,12 +104,12 @@ class {
   /**
    * If the contact provider is writable, writes new records to it.
    *
-   * @param aCreateRecordsCbObj the callback object that will have functions called on it
-   *                            depending on the outcome of the write operation. Defined in
-   *                            more detail below.
+   * @param aSimpleCbObj the callback object that will have functions called on it
+   *                     depending on the outcome of the write operation. Defined in
+   *                     more detail below.
    * @param aRecordsCollection the records to create. See aRecordsCollection below.
    */
-  createRecords: function(aCreateRecordsCbObj, aRecordsCollection);
+  createRecords: function(aSimpleCbObj, aRecordsCollection);
 
   /**
    * Reads some or all of the records that exist in this contact provider.
@@ -125,22 +125,22 @@ class {
   /**
    * If the contact provider is writable, updates some records with new information.
    *
-   * @param aUpdateRecordsCbObj the callback object that will have functions called on it
-   *                            depending on the outcome of the update operation.
-   *                            Defined in more detail below.
+   * @param aSimpleCbObj the callback object that will have functions called on it
+   *                     depending on the outcome of the update operation.
+   *                     Defined in more detail below.
    * @param aRecordsCollection the records to update with. See aRecordsCollection below.
    */
-  updateRecords: function(aUpdateRecordsCbObj, aRecordsCollection);
+  updateRecords: function(aSimpleCbObj, aRecordsCollection);
 
   /**
    * If the contact provider is writable, deletes some records.
    *
-   * @param aDeleteRecordsCbObj the callback object that will have functions called on it
-   *                            depending on the outcome of the delete operation.
-   *                            Defined in more detail below.
+   * @param aSimpleCbObj the callback object that will have functions called on it
+   *                     depending on the outcome of the delete operation.
+   *                     Defined in more detail below.
    * @param aIDCollection the IDs of the records to delete.
    */
-  deleteRecords: function(aDeleteRecordsCbObj, aIDCollection);
+  deleteRecords: function(aSimpleCbObj, aIDCollection);
 
 
   /**
@@ -151,12 +151,12 @@ class {
   /**
    * If the contact provider is writable, writes new tags to it.
    *
-   * @param aCreateTagsCbObj the callback object that will have functions called on it
-   *                         depending on the outcome of the create operation. Defined in
-   *                         more detail below.
+   * @param aSimpleCbObj the callback object that will have functions called on it
+   *                     depending on the outcome of the create operation. Defined in
+   *                     more detail below.
    * @param aTagsCollection the tags to create. See aTagsCollection below.
    */
-  createTags: function(aCreateTagsCbObj, aTagsCollection);
+  createTags: function(aSimpleCbObj, aTagsCollection);
 
   /**
    * Reads some or all of the tags that exist in this contact provider.
@@ -171,25 +171,25 @@ class {
    * If the contact provider is writable, updates some tags. This probably just means
    * renaming them.
    *
-   * @param aUpdateTagsCbObj the callback object that will have functions called on it
-   *                         depending on the outcome of the update operation.
-   *                         Defined in more detail below.
+   * @param aSimpleCbObj the callback object that will have functions called on it
+   *                     depending on the outcome of the update operation.
+   *                     Defined in more detail below.
    * @param aTagsCollection the tags to update with. See aTagsCollection below.
    */
-  updateTags: function(aUpdateTagsCbObj, aTagsCollection);
+  updateTags: function(aSimpleCbObj, aTagsCollection);
 
   /**
    * If the contact provider is writable, deletes some tags.
    *
-   * @param aDeleteTagsCbObj the callback object that will have functions called on it
-   *                         depending on the outcome of the delete operation.
-   *                         Defined in more detail below.
+   * @param aSimpleCbObj the callback object that will have functions called on it
+   *                     depending on the outcome of the delete operation.
+   *                     Defined in more detail below.
    * @param aTagsCollection the tags to delete.
    */
-  deleteTags: function(aDeleteTagsCbObj, aTagsCollection);
+  deleteTags: function(aSimpleCbObj, aTagsCollection);
 
-  assignTags: function(aAssignTagsCbObj, aTagsCollection, aRecordsCollection);
-  unassignTags: function(aUnassignTagsCbObj, aTagsCollection, aRecordsCollection);
+  assignTags: function(aSimpleCbObj, aTagsCollection, aRecordsCollection);
+  unassignTags: function(aSimpleCbObj, aTagsCollection, aRecordsCollection);
 
   /** Statics **/
 
@@ -249,22 +249,9 @@ aSimpleCbObj = {
 }
 ```
 
-aCreateRecordCbObj
 aReadRecordsCbObj
-aUpdateRecordsCbObj
-aDeleteRecordsCbObj
-aCreateTagsCbObj
 aReadTagsCbObj
-aUpdateTagsCbObj
-aDeleteTagsCbObj
 
-
-```
-aPollCbObj = {
-  onError: function(aReason),
-  [optional] onComplete: function(),
-}
-```
 
 ## Record Class
 ## Tag Class
