@@ -47,16 +47,6 @@ class {
   createNewConnector(aServiceID, aParams);
 
   /**
-   * Instantiates and returns a new Connector with its params set with aParams. The connector
-   * will *not* be added to the pool of connectors feeding records into Ensemble.
-   *
-   * @param aServiceID the service ID of the Connector Class you'd like to instantiate.
-   * @param aParams the parameters to feed into the instances' preferences branch.
-   * @returns the newly created disposible Connector instance.
-   */
-  createDisposibleConnector(aServiceID, aParams);
-
-  /**
    * Removes a Connector from the pool of Connectors feeding records into Ensemble.
    * Clears its preferences branch, and deletes the instance.
    *
