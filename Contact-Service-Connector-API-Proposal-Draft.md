@@ -83,19 +83,54 @@ class {
    * @param aInittedContactRecordsDBA the database interaction layer that the connector can use to
    *                                  easily read and write their cached records.
    * @param aSyncCbObj the callback object that should be called when changes are coming in from
-   *                   the contact provider. Defined in more detail in the next section.
+   *                   the contact provider. Defined in more detail in the next section. Can be
+   *                   null if isSyncable is false.
    */
   (constructor): function(aAccountKey, aInittedContactRecordsDBA, aSyncCbObj);
+
   /** Read-only attributes **/
+
+  /**
+   * Returns whether or not the contact provider supports the notion of contact groups
+   * that we can work with.
+   */
   get supportsGroups;
+
+  /**
+   * Returns whether or not we should be reading in changes from this contact provider.
+   */
   get isSyncable;
+
+  /**
+   * Returns whether or not we're able to write changes to this contact provider.
+   */
   get isWritable;
+
+  /**
+   * Returns whether or not we need to poll the contact provider for changes, or if we can
+   * expect the contact provider to push them on their own.
+   */
   get shouldPoll;
+
+  /**
+   * Returns the human-readable and user-set name for this connection.  Alias for the
+   * displayName preference.
+   */
   get displayName;
 
   /** Writable attributes **/
-  get params();
-  set params();
+
+  /**
+   * Returns the JSON object representing the preferences for this Connector.
+   */
+  get prefs();
+
+  /**
+   * Writes a JSON object to the preferences for this Connector.
+   *
+   * @param aJSONObj the JSON object to write.
+   */
+  set prefs(aJSONObj);
 
   /** Instance functions **/
   testConnection: function(aTestConnectCbObj);
