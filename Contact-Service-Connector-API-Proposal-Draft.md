@@ -82,19 +82,19 @@ class {
    *                    branch being used to store preferences.
    * @param aInittedContactRecordsDBA the database interaction layer that the connector can use to
    *                                  easily read and write their cached records.
-   * @param aSyncCbObj the callback object that should be called when changes are coming in from
-   *                   the contact provider. Defined in more detail in the next section. Can be
-   *                   null if isSyncable is false.
+   * @param aChangesCbObj the callback object that should be called when changes are coming in from
+   *                      the contact provider. Defined in more detail in the next section. Can be
+   *                      null if isSyncable is false.
    */
-  (constructor): function(aAccountKey, aInittedContactRecordsDBA, aSyncCbObj);
+  (constructor): function(aAccountKey, aInittedContactRecordsDBA, aChangesCbObj);
 
   /** Read-only attributes **/
 
   /**
-   * Returns whether or not the contact provider supports the notion of contact groups
+   * Returns whether or not the contact provider supports a notion of tags
    * that we can work with.
    */
-  get supportsGroups;
+  get supportsTags;
 
   /**
    * Returns whether or not we should be reading in changes from this contact provider.
@@ -142,12 +142,38 @@ class {
    *                          for the connection. Defined below.                    
    */
   testConnection: function(aTestConnectCbObj);
+
+  /**
+   * This function will spawn UI to ensure that the user has the right credentials
+   * to connect to the contact provider.
+   *
+   * @param aAuthCbObj the object that will receive authorization events. Defined below.
+   */
   authorize: function(aAuthCbObj);
+
+  /**
+   * If the contact provider must be polled for updates, this function will be called
+   * periodically by Ensemble to perform the polling. Incoming changes should be sent
+   * through the aChangesCbObj defined in the constructor.
+   *
+   * This function should never block.
+   *
+   * @param aPollCbObj should be called when the polling either completes or fails.
+   *                   defined in more detail below.
+   */
+  poll: function(aPollCbObj);
 
   createRecords: function(aCreateRecordsCbObj, aRecordsCollection);
   readRecords: function(aReadRecordsCbObj, [optional] aIDCollection);
   updateRecords: function(aUpdateRecordsCbObj, aRecordsCollection);
   deleteRecords: function(aDeleteRecordsCbObj, aIDCollection);
+
+
+  /**
+   * These tags functions will only be called if supportsTags is true. If supportsTags
+   * is false, they should return Cr.NS_ERROR_NOT_IMPLEMENTED.
+   */
+
 
   createTags: function(aCreateTagsCbObj, aTagsCollection);
   readTags: function(aReadTagsCbObj);
@@ -192,7 +218,7 @@ aImportCbObj = {
 ```
 
 ```
-aPerformSyncCbObj = {
+aPollCbObj = {
   onError: function(aReason),
   [optional] onComplete: function(),
 }
