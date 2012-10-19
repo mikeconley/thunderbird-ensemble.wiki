@@ -255,7 +255,32 @@ class {
 ```
 
 ## Record Class
+
+A Backbone model that represents a record from a contact provider. Along with the usual Backbone functions, contains the following functions:
+
+```
+class Record {
+  attribute id;
+  Diff diff(aRecord);
+  applyDiff(aDiff);
+  merge(aRecord);
+}
+```
+
 ## Tag Class
+
+A Backbone model that represents a tag from a contact provider. Along with the usual Backbone functions, contains the following functions:
+
+```
+class Tag {
+  attribute id;
+  /** 
+   * Backbone attributes, read via .get:
+   *  "displayName"
+   */
+  aRecordsCollection records
+}
+```
 
 ## Callback Objects
 
