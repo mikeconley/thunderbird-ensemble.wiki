@@ -254,6 +254,9 @@ class {
 }
 ```
 
+## Record Class
+## Tag Class
+
 ## Callback Objects
 
 The changes callback object is distinct from the perform sync callback object because some connectors do not need to be polled - they'll push additions, changes and removals instantly (the System Address Book, for example).
@@ -278,6 +281,7 @@ aReadRecordsCbObj = {
   onError: function(aReason),
   [optional] onComplete: function(),
 }
+```
 
 ```
 aReadTagsCbObj = {
@@ -287,8 +291,6 @@ aReadTagsCbObj = {
 }
 ```
 
-## Record Class
-## Tag Class
 ## aIDCollection
 ## aRecordsCollection
 ## aTagsCollection
