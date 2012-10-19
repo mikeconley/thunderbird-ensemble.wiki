@@ -20,13 +20,11 @@ class {
    *
    * @param aAccountKey the unique accountKey assigned to this instance. Maps to the preferences
    *                    branch being used to store preferences.
-   * @param aInittedContactRecordsDBA the database interaction layer that the connector can use to
-   *                                  easily read and write their cached records.
    * @param aChangesCbObj the callback object that should be called when changes are coming in from
    *                      the contact provider. Defined in more detail in the next section. Can be
    *                      null if isSyncable is false.
    */
-  (constructor): function(aAccountKey, aInittedContactRecordsDBA, aChangesCbObj);
+  (constructor): function(aAccountKey, aChangesCbObj);
 
   /** Read-only attributes **/
 
@@ -99,13 +97,49 @@ class {
    * This function should never block.
    *
    * @param aPollCbObj should be called when the polling either completes or fails.
-   *                   defined in more detail below.
+   *                   Defined in more detail below.
    */
   poll: function(aPollCbObj);
 
+  /**
+   * If the contact provider is writable, writes new records to it.
+   *
+   * @param aCreateRecordsCbObj the callback object that will have functions called on it
+   *                            depending on the outcome of the write operation. Defined in
+   *                            more detail below.
+   * @param aRecordsCollection the records to create. See aRecordsCollection below.
+   */
   createRecords: function(aCreateRecordsCbObj, aRecordsCollection);
+
+  /**
+   * Reads some or all of the records that exist in this contact provider.
+   *
+   * @param aReadRecordsCbObj the callback object that will have functions called on it
+   *                          depending on the outcome of the read operation. Defined in
+   *                          more detail below.
+   * @param aIDCollection an optional array of unique IDs for reading in specific records.
+   *                      if this array isn't passed, all records should be read.
+   */
   readRecords: function(aReadRecordsCbObj, [optional] aIDCollection);
+
+  /**
+   * If the contact provider is writable, updates some records with new information.
+   *
+   * @param aUpdateRecordsCbObj the callback object that will have functions called on it
+   *                            depending on the outcome of the update operation.
+   *                            Defined in more detail below.
+   * @param aRecordsCollection the records to update with. See aRecordsCollection below.
+   */
   updateRecords: function(aUpdateRecordsCbObj, aRecordsCollection);
+
+  /**
+   * If the contact provider is writable, deletes some records.
+   *
+   * @param aUpdateRecordsCbObj the callback object that will have functions called on it
+   *                            depending on the outcome of the delete operation.
+   *                            Defined in more detail below.
+   * @param aIDCollection the IDs of the records to delete.
+   */
   deleteRecords: function(aDeleteRecordsCbObj, aIDCollection);
 
 
@@ -113,7 +147,6 @@ class {
    * These tags functions will only be called if supportsTags is true. If supportsTags
    * is false, they should return Cr.NS_ERROR_NOT_IMPLEMENTED.
    */
-
 
   createTags: function(aCreateTagsCbObj, aTagsCollection);
   readTags: function(aReadTagsCbObj);
