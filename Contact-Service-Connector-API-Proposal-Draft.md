@@ -188,6 +188,9 @@ class {
    */
   deleteTags: function(aDeleteTagsCbObj, aTagsCollection);
 
+  assignTags: function(aAssignTagsCbObj, aTagsCollection, aRecordsCollection);
+  unassignTags: function(aUnassignTagsCbObj, aTagsCollection, aRecordsCollection);
+
   /** Statics **/
 
   /**
