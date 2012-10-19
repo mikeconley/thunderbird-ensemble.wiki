@@ -53,7 +53,7 @@ aSyncCbObj = {
 ```
 
 ```
-aTestConncetionCbObj = {
+aTestConnectionCbObj = {
   onSuccess: function(),
   onError: function(aReason),
   [optional]: onComplete: function(),
@@ -63,14 +63,6 @@ aTestConncetionCbObj = {
 ```
 aImportCbObj = {
   onSuccess: function(aRecords, aTags),
-  onError: function(aReason),
-  [optional] onComplete: function(),
-}
-```
-
-```
-aTagRetrievalCbObj = {
-  onSuccess: function(aTags),
   onError: function(aReason),
   [optional] onComplete: function(),
 }
