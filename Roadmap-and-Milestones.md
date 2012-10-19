@@ -8,7 +8,7 @@ This milestone's purpose is to show that it is possible to construct and test a 
 
 **[Achieved September 23, 2012](https://github.com/mikeconley/thunderbird-ensemble/tree/0.1)**
 
-* Basic Contact back-end infrastructure
+* Basic Contact back-end infrastructure - mostly proof-of-concept.
 * Ability to dump 500 fake contacts into the old address book
 * Ability to import all contacts from old address book, and write them to the new contact store
 * Ability to display the imported contacts
