@@ -72,6 +72,19 @@ To be implemented in order to connect to contact providers. Some of this will be
 
 ```
 class {
+  /**
+   * Constructor
+   * Called by the Connector Manager when its time to create a new instance of this class.
+   * Unless you're testing, you probably shouldn't be instantiating one of these on your own -
+   * you should let the Connector Manager take care of that.
+   *
+   * @param aAccountKey the unique accountKey assigned to this instance. Maps to the preferences
+   *                    branch being used to store preferences.
+   * @param aInittedContactRecordsDBA the database interaction layer that the connector can use to
+   *                                  easily read and write their cached records.
+   * @param aSyncCbObj the callback object that should be called when changes are coming in from
+   *                   the contact provider. Defined in more detail in the next section.
+   */
   (constructor): function(aAccountKey, aInittedContactRecordsDBA, aSyncCbObj);
   /** Read-only attributes **/
   get supportsGroups;
