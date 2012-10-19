@@ -190,30 +190,6 @@ class {
    */
   deleteTags: function(aSimpleCbObj, aTagsCollection);
 
-  /**
-   * If the contact provider is writable, and this connector supports tags, assigns
-   * some tags to some records.
-   *
-   * @param aSimpleCbObj the callback object that will have function called on it
-   *                     depending on the outcome of the assignment operation.
-   * @param aTagsCollection the collection of tags to assign to the records.
-   * @param aRecordsCollection the collection of records to have tags assigned to them.
-   */
-  assignTags: function(aSimpleCbObj, aTagsCollection, aRecordsCollection);
-
-  /**
-   * If the contact provider is writable, and this connector supports tags, removes
-   * some tags from some records.
-   *
-   * @param aSimpleCbObj the callback object that will have function called on it
-   *                     depending on the outcome of the un-assignment operation.
-   * @param aTagsCollection the collection of tags to remove from the records.
-   * @param aRecordsCollection the collection of records to have tags removed from them.
-   *                           Does not throw if a record does not have any of the tags
-   *                           already assigned to them.
-   */
-  unassignTags: function(aSimpleCbObj, aTagsCollection, aRecordsCollection);
-
   /** Statics **/
 
   /**
