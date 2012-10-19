@@ -1,5 +1,3 @@
-## Connector Manager class
-
 To be used by externals for Connector class registration and to manage Connector instances..
 ```
 class {
