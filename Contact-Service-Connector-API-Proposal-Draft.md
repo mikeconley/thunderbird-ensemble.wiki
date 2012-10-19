@@ -50,7 +50,7 @@ class {
 
 ## Callback Objects
 
-The sync callback object is distinct from the perform sync callback object because some connectors do not need to be polled - they'll report additions, changes and removals instantly (the System Address Book, for example).
+The sync callback object is distinct from the perform sync callback object because some connectors do not need to be polled - they'll pusht additions, changes and removals instantly (the System Address Book, for example).
 
 ```
 aSyncCbObj = {
