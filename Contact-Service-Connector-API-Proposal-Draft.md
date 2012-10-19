@@ -133,10 +133,25 @@ class {
   set prefs(aJSONObj);
 
   /** Instance functions **/
+
+  /**
+   * Asynchronous function that tests that we can successfully connect to the
+   * contact provider. This function should never prompt or block.
+   *
+   * @param aTestConnectCbObj the object that will receive success or error events
+   *                          for the connection. Defined below.
+   */
   testConnection: function(aTestConnectCbObj);
-  importAll: function(aImportCbObj);
-  performSync: function(aPerformSyncCbObj, [optional] aContactIDArray,
-                        [optional] aTagIDArray);
+
+  createRecords: function(
+  readRecords: function(
+  updateRecords: function(
+  deleteRecords: function(
+
+  createTags: function(
+  readTags: function(
+  updateTags: function(
+  deleteTags: function(
 
   /** Statics **/
   static attribute boolean isSingleton;
