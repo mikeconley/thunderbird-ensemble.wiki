@@ -189,12 +189,41 @@ class {
   deleteTags: function(aDeleteTagsCbObj, aTagsCollection);
 
   /** Statics **/
+
+  /**
+   * Returns whether or not more than one instance of this class can be created.
+   */
   static attribute boolean isSingleton;
+
+  /**
+   * Returns a chrome:// URL for the icon that represents this Connector.
+   */
   static attribute string iconURL;
+
+  /**
+   * Returns a human-readable name for the Connector class.
+   * Example: "Facebook Connector"
+   */
   static attribute string serviceName;
+
+  /**
+   * Returns a chrome:// URL for the UI for creating the initial connection for an instance.
+   */
   static attribute string createConnectionURI;
+
+  /**
+   * Returns a chrome:// URL for the UI for managing the connection for an instance.
+   */
   static attribute string managementURI;
+
+  /**
+   * Returns a JSON object for the default preferences that an instance should inherit.
+   */
   static attribute object defaultPrefs;
+
+  /**
+   * Returns a unique ID for this Connector class.
+   */
   static attribute string uniqueID;
 }
 ```
