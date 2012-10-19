@@ -2,7 +2,7 @@
 
 Designing an API before you have consumers isn't easy, and I've almost certainly overlooked things or gotten a few things wrong.
 
-I'll also probably be changing the asynchronous functions to use Promises.
+I'll also probably be changing the asynchronous functions to use [Promises](http://wiki.commonjs.org/wiki/Promises/A).
 
 But I think it's better to go in with a small kernel of a plan.
 
