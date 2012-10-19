@@ -282,6 +282,11 @@ class Tag {
 }
 ```
 
+## aRecordsCollection
+A Backbone Collection for Records.
+## aTagsCollection
+A Backbone Collection for Tags.
+
 ## Callback Objects
 
 The changes callback object is distinct from the perform sync callback object because some connectors do not need to be polled - they'll push additions, changes and removals instantly (the System Address Book, for example).
@@ -315,7 +320,3 @@ aReadTagsCbObj = {
   [optional] onComplete: function(),
 }
 ```
-
-## aIDCollection
-## aRecordsCollection
-## aTagsCollection
