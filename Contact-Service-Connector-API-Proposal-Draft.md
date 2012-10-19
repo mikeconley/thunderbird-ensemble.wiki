@@ -135,7 +135,7 @@ class {
   /**
    * If the contact provider is writable, deletes some records.
    *
-   * @param aUpdateRecordsCbObj the callback object that will have functions called on it
+   * @param aDeleteRecordsCbObj the callback object that will have functions called on it
    *                            depending on the outcome of the delete operation.
    *                            Defined in more detail below.
    * @param aIDCollection the IDs of the records to delete.
@@ -148,9 +148,44 @@ class {
    * is false, they should return Cr.NS_ERROR_NOT_IMPLEMENTED.
    */
 
+  /**
+   * If the contact provider is writable, writes new tags to it.
+   *
+   * @param aCreateTagsCbObj the callback object that will have functions called on it
+   *                         depending on the outcome of the create operation. Defined in
+   *                         more detail below.
+   * @param aTagsCollection the tags to create. See aTagsCollection below.
+   */
   createTags: function(aCreateTagsCbObj, aTagsCollection);
+
+  /**
+   * Reads some or all of the tags that exist in this contact provider.
+   *
+   * @param aReadTagsCbObj the callback object that will have functions called on it
+   *                       depending on the outcome of the read operation. Defined in
+   *                       more detail below.
+   */
   readTags: function(aReadTagsCbObj);
+
+  /**
+   * If the contact provider is writable, updates some tags. This probably just means
+   * renaming them.
+   *
+   * @param aUpdateTagsCbObj the callback object that will have functions called on it
+   *                         depending on the outcome of the update operation.
+   *                         Defined in more detail below.
+   * @param aTagsCollection the tags to update with. See aTagsCollection below.
+   */
   updateTags: function(aUpdateTagsCbObj, aTagsCollection);
+
+  /**
+   * If the contact provider is writable, deletes some tags.
+   *
+   * @param aDeleteTagsCbObj the callback object that will have functions called on it
+   *                         depending on the outcome of the delete operation.
+   *                         Defined in more detail below.
+   * @param aTagsCollection the tags to delete.
+   */
   deleteTags: function(aDeleteTagsCbObj, aTagsCollection);
 
   /** Statics **/
