@@ -25,7 +25,6 @@ class {
   (constructor): function(aPrefBranch, aInittedContactRecordsDBA, aSyncCbObj);
   attribute boolean supportsGroups;
   attribute boolean isSyncable;
-  attribute boolean isConnected;
   attribute boolean isWritable;
   attribute boolean shouldPoll;
   testConnection: function(aTestConnectCbObj);
