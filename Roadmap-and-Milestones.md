@@ -61,7 +61,7 @@ _We're still read-only for now._
 * Implement System Address Book connector via ContactsAPI (conditional upon the WebAPI group getting ContactsAPI connected to the system address books...failing that, we might have to do it for them.)
 * Implement LDAP connector
     * Likely using Mozilla's LDAP library via XPCOM.
-    * We'll only support syncing with servers that support persistent search.
+    * We'll probably only support syncing with servers that support persistent search, so that we don't have to re-download the entire directory every time we want to sync.
 * Refine and polish connector management UI
 
 ## 0.4
