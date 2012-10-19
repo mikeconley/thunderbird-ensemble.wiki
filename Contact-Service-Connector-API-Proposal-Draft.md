@@ -2,6 +2,8 @@
 
 Designing an API before you have consumers isn't easy, and I've almost certainly overlooked things or gotten a few things wrong.
 
+I'll also probably be changing the asynchronous functions to use Promises.
+
 But I think it's better to go in with a small kernel of a plan.
 
 Anyhow, this is my disclaimer that this API might change over time. But it's a start.
@@ -188,7 +190,28 @@ class {
    */
   deleteTags: function(aSimpleCbObj, aTagsCollection);
 
+  /**
+   * If the contact provider is writable, and this connector supports tags, assigns
+   * some tags to some records.
+   *
+   * @param aSimpleCbObj the callback object that will have function called on it
+   *                     depending on the outcome of the assignment operation.
+   * @param aTagsCollection the collection of tags to assign to the records.
+   * @param aRecordsCollection the collection of records to have tags assigned to them.
+   */
   assignTags: function(aSimpleCbObj, aTagsCollection, aRecordsCollection);
+
+  /**
+   * If the contact provider is writable, and this connector supports tags, removes
+   * some tags from some records.
+   *
+   * @param aSimpleCbObj the callback object that will have function called on it
+   *                     depending on the outcome of the un-assignment operation.
+   * @param aTagsCollection the collection of tags to remove from the records.
+   * @param aRecordsCollection the collection of records to have tags removed from them.
+   *                           Does not throw if a record does not have any of the tags
+   *                           already assigned to them.
+   */
   unassignTags: function(aSimpleCbObj, aTagsCollection, aRecordsCollection);
 
   /** Statics **/
@@ -245,13 +268,24 @@ aRecordChangesCbObj = {
 aSimpleCbObj = {
   onSuccess: function(),
   onError: function(aReason),
-  [optional]: onComplete: function(),
+  [optional] onComplete: function(),
 }
 ```
 
-aReadRecordsCbObj
-aReadTagsCbObj
+```
+aReadRecordsCbObj = {
+  onSuccess: function(aRecords),
+  onError: function(aReason),
+  [optional] onComplete: function(),
+}
 
+```
+aReadTagsCbObj = {
+  onSuccess: function(aTags),
+  onError: function(aReason),
+  [optional] onComplete: function(),
+}
+```
 
 ## Record Class
 ## Tag Class
