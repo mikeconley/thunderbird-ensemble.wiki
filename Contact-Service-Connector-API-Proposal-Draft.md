@@ -1,4 +1,10 @@
-Pay no attention to this for now. Just some thoughts here that I haven't fully organized yet. Hoping to solidify these soon.
+## No Plan Survives Battle
+
+Designing an API before you have consumers isn't easy, and I've almost certainly overlooked things or gotten a few things wrong.
+
+But I think it's better to go in with a small kernel of a plan.
+
+Anyhow, this is my disclaimer that this API might change over time. But it's a start.
 
 ## Connector Manager class
 
