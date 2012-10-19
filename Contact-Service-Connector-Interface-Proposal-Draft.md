@@ -31,6 +31,11 @@ class {
   /** Read-only attributes **/
 
   /**
+   * Returns the unique accountKey passed into the constructor.
+   */
+  get accountKey;
+
+  /**
    * Returns whether or not the contact provider supports a notion of tags
    * that we can work with.
    */
