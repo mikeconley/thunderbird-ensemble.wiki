@@ -76,18 +76,18 @@ class {
    * Asynchronous function that tests that we can successfully connect to the
    * contact provider.
    *
-   * @param aTestConnectCbObj the object that will receive success or error events
-   *                          for the connection. Defined below.                    
+   * @param aSimpleCbObj the object that will receive success or error events
+   *                     for the connection. Defined below.                    
    */
-  testConnection: function(aTestConnectCbObj);
+  testConnection: function(aSimpleCbObj);
 
   /**
    * This function will spawn UI to ensure that the user has the right credentials
    * to connect to the contact provider.
    *
-   * @param aAuthCbObj the object that will receive authorization events. Defined below.
+   * @param aSimpleCbObj the object that will receive authorization events. Defined below.
    */
-  authorize: function(aAuthCbObj);
+  authorize: function(aSimpleCbObj);
 
   /**
    * If the contact provider must be polled for updates, this function will be called
@@ -96,10 +96,10 @@ class {
    *
    * This function should never block.
    *
-   * @param aPollCbObj should be called when the polling either completes or fails.
-   *                   Defined in more detail below.
+   * @param aSimpleCbObj should be called when the polling either completes or fails.
+   *                     Defined in more detail below.
    */
-  poll: function(aPollCbObj);
+  poll: function(aSimpleCbObj);
 
   /**
    * If the contact provider is writable, writes new records to it.
@@ -239,15 +239,13 @@ aRecordChangesCbObj = {
 ```
 
 ```
-aTestConnectionCbObj = {
+aSimpleCbObj = {
   onSuccess: function(),
   onError: function(aReason),
   [optional]: onComplete: function(),
 }
 ```
 
-
-aAuthCbObj
 aCreateRecordCbObj
 aReadRecordsCbObj
 aUpdateRecordsCbObj
