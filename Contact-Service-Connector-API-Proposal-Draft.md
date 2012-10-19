@@ -136,22 +136,23 @@ class {
 
   /**
    * Asynchronous function that tests that we can successfully connect to the
-   * contact provider. This function should never prompt or block.
+   * contact provider.
    *
    * @param aTestConnectCbObj the object that will receive success or error events
-   *                          for the connection. Defined below.
+   *                          for the connection. Defined below.                    
    */
   testConnection: function(aTestConnectCbObj);
+  authorize: function(aAuthCbObj);
 
-  createRecords: function(
-  readRecords: function(
-  updateRecords: function(
-  deleteRecords: function(
+  createRecords: function(aCreateRecordsCbObj, aRecordsCollection);
+  readRecords: function(aReadRecordsCbObj, [optional] aIDCollection);
+  updateRecords: function(aUpdateRecordsCbObj, aRecordsCollection);
+  deleteRecords: function(aDeleteRecordsCbObj, aIDCollection);
 
-  createTags: function(
-  readTags: function(
-  updateTags: function(
-  deleteTags: function(
+  createTags: function(aCreateTagsCbObj, aTagsCollection);
+  readTags: function(aReadTagsCbObj);
+  updateTags: function(aUpdateTagsCbObj, aTagsCollection);
+  deleteTags: function(aDeleteTagsCbObj, aTagsCollection);
 
   /** Statics **/
   static attribute boolean isSingleton;
