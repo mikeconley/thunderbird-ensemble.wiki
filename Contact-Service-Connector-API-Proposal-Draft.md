@@ -20,11 +20,11 @@ class {
    *
    * @param aAccountKey the unique accountKey assigned to this instance. Maps to the preferences
    *                    branch being used to store preferences.
-   * @param aChangesCbObj the callback object that should be called when changes are coming in from
-   *                      the contact provider. Defined in more detail in the next section. Can be
-   *                      null if isSyncable is false.
+   * @param aRecordChangesCbObj the callback object that should be called when changes are coming in from
+   *                            the contact provider. Defined in more detail in the next section. Can be
+   *                            null if isSyncable is false.
    */
-  (constructor): function(aAccountKey, aChangesCbObj);
+  (constructor): function(aAccountKey, aRecordChangesCbObj);
 
   /** Read-only attributes **/
 
@@ -230,11 +230,11 @@ class {
 
 ## Callback Objects
 
-The sync callback object is distinct from the perform sync callback object because some connectors do not need to be polled - they'll push additions, changes and removals instantly (the System Address Book, for example).
+The changes callback object is distinct from the perform sync callback object because some connectors do not need to be polled - they'll push additions, changes and removals instantly (the System Address Book, for example).
 
 ```
-aSyncCbObj = {
-  onSyncComplete: function(aConnector, aAdded, aChanged, aRemoved)
+aRecordChangesCbObj = {
+  onRecordChanges: function(aConnector, aCreated, aUpdated, aDeleted)
 }
 ```
 
@@ -246,13 +246,17 @@ aTestConnectionCbObj = {
 }
 ```
 
-```
-aImportCbObj = {
-  onSuccess: function(aRecords, aTags),
-  onError: function(aReason),
-  [optional] onComplete: function(),
-}
-```
+
+aAuthCbObj
+aCreateRecordCbObj
+aReadRecordsCbObj
+aUpdateRecordsCbObj
+aDeleteRecordsCbObj
+aCreateTagsCbObj
+aReadTagsCbObj
+aUpdateTagsCbObj
+aDeleteTagsCbObj
+
 
 ```
 aPollCbObj = {
@@ -260,3 +264,9 @@ aPollCbObj = {
   [optional] onComplete: function(),
 }
 ```
+
+## Record Class
+## Tag Class
+## aIDCollection
+## aRecordsCollection
+## aTagsCollection
