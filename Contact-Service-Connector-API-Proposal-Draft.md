@@ -22,12 +22,12 @@ To be implemented in order to connect to external contact services.
 
 ```
 class {
-  (constructor): function(aKey, aInittedContactRecordsDBA, aSyncCbObj);
-  attribute boolean connected;
-  attribute boolean writable;
+  (constructor): function(aPrefBranch, aInittedContactRecordsDBA, aSyncCbObj);
   attribute boolean supportsGroups;
-  attribute boolean attribute isSyncable;
-  attribute boolean attribute shouldPoll;
+  attribute boolean isSyncable;
+  attribute boolean isConnected;
+  attribute boolean isWritable;
+  attribute boolean shouldPoll;
   testConnection: function(aTestConnectCbObj);
   importAll: function(aImportCbObj);
   performSync: function(aPerformSyncCbObj, [optional] aContactIDArray,
