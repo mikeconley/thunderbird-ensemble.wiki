@@ -278,6 +278,9 @@ aRecordChangesCbObj = {
    * If the connector is able to return Record objects for records that were
    * created or updated, they should do that with this function. Deleted records
    * just need to send their IDs.
+   * 
+   * The CardDAV connector will likely use this. An LDAP connector for a server
+   * with persistent search might use this.
    */
   onRecordChanges: function(aConnector, aCreated, aUpdated, aDeletedIDs)
 
@@ -286,6 +289,9 @@ aRecordChangesCbObj = {
    * that it contains, it should call this function. Ensemble will take care of
    * determining what got created, updated, or removed based on the last snapshot that
    * got taken.
+   * 
+   * The Facebook connector, for example, will likely use this. An LDAP connector for
+   * a server without persistent search might use this.
    */
   onRecordDump: function(aConnector, aRecords);
 }
