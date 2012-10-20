@@ -274,7 +274,20 @@ The changes callback object is distinct from the perform sync callback object be
 
 ```
 aRecordChangesCbObj = {
+  /**
+   * If the connector is able to return Record objects for records that were
+   * created or updated, they should do that with this function. Deleted records
+   * just need to send their IDs.
+   */
   onRecordChanges: function(aConnector, aCreated, aUpdated, aDeletedIDs)
+
+  /**
+   * If the connector is only able to return a current snapshot of all of the records
+   * that it contains, it should call this function. Ensemble will take care of
+   * determining what got created, updated, or removed based on the last snapshot that
+   * got taken.
+   */
+  onRecordDump: function(aConnector, aRecords);
 }
 ```
 
