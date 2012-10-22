@@ -83,72 +83,59 @@ class {
    * Asynchronous function that tests that we can successfully connect to the
    * contact provider.
    *
-   * @param aSimpleCbObj the object that will receive success or error events
-   *                     for the connection. Defined below.                    
+   * @returns a Promise.                  
    */
-  testConnection: function(aSimpleCbObj);
+  testConnection: function();
 
   /**
    * This function will spawn UI to ensure that the user has the right credentials
    * to connect to the contact provider.
    *
-   * @param aSimpleCbObj the object that will receive authorization events. Defined below.
+   * @returns a Promise.
    */
-  authorize: function(aSimpleCbObj);
+  authorize: function();
 
   /**
    * If the contact provider must be polled for updates, this function will be called
    * periodically by Ensemble to perform the polling. Incoming changes should be sent
    * through the aChangesCbObj defined in the constructor.
    *
-   * This function should never block.
-   *
-   * @param aSimpleCbObj should be called when the polling either completes or fails.
-   *                     Defined in more detail below.
+   * @returns a Promise.
    */
-  poll: function(aSimpleCbObj);
+  poll: function();
 
   /**
    * If the contact provider is writable, writes new records to it.
    *
-   * @param aSimpleCbObj the callback object that will have functions called on it
-   *                     depending on the outcome of the write operation. Defined in
-   *                     more detail below.
    * @param aRecordsCollection the records to create. See aRecordsCollection below.
+   * @returns a Promise
    */
-  createRecords: function(aSimpleCbObj, aRecordsCollection);
+  createRecords: function(aRecordsCollection);
 
   /**
    * Reads some or all of the records that exist in this contact provider.
    *
-   * @param aReadRecordsCbObj the callback object that will have functions called on it
-   *                          depending on the outcome of the read operation. Defined in
-   *                          more detail below.
    * @param aIDCollection an optional array of unique IDs for reading in specific records.
    *                      if this array isn't passed, all records should be read.
+   * @returns a Promise, which resolves to the read Records.
    */
-  readRecords: function(aReadRecordsCbObj, [optional] aIDCollection);
+  readRecords: function([optional] aIDCollection);
 
   /**
    * If the contact provider is writable, updates some records with new information.
    *
-   * @param aSimpleCbObj the callback object that will have functions called on it
-   *                     depending on the outcome of the update operation.
-   *                     Defined in more detail below.
    * @param aRecordsCollection the records to update with. See aRecordsCollection below.
+   * @returns a Promise.
    */
-  updateRecords: function(aSimpleCbObj, aRecordsCollection);
+  updateRecords: function(aRecordsCollection);
 
   /**
    * If the contact provider is writable, deletes some records.
    *
-   * @param aSimpleCbObj the callback object that will have functions called on it
-   *                     depending on the outcome of the delete operation.
-   *                     Defined in more detail below.
    * @param aIDCollection the IDs of the records to delete.
+   * @returns a Promise.
    */
-  deleteRecords: function(aSimpleCbObj, aIDCollection);
-
+  deleteRecords: function(aIDCollection);
 
   /**
    * These tags functions will only be called if supportsTags is true. If supportsTags
@@ -158,42 +145,35 @@ class {
   /**
    * If the contact provider is writable, writes new tags to it.
    *
-   * @param aSimpleCbObj the callback object that will have functions called on it
-   *                     depending on the outcome of the create operation. Defined in
-   *                     more detail below.
    * @param aTagsCollection the tags to create. See aTagsCollection below.
+   * @returns a Promise.
    */
-  createTags: function(aSimpleCbObj, aTagsCollection);
+  createTags: function(aTagsCollection);
 
   /**
    * Reads some or all of the tags that exist in this contact provider.
    *
-   * @param aReadTagsCbObj the callback object that will have functions called on it
-   *                       depending on the outcome of the read operation. Defined in
-   *                       more detail below.
+   * @param aTagIDCollection an optional array of unique IDs for reading in specific tags. If
+   *                         this isn't passed, all tags are retrieved.
+   * @returns a Promise that resolves to the read Tags.
    */
-  readTags: function(aReadTagsCbObj);
+  readTags: function([optional] aTagIDCollection);
 
   /**
-   * If the contact provider is writable, updates some tags. This probably just means
-   * renaming them.
+   * If the contact provider is writable, updates some tags.
    *
-   * @param aSimpleCbObj the callback object that will have functions called on it
-   *                     depending on the outcome of the update operation.
-   *                     Defined in more detail below.
    * @param aTagsCollection the tags to update with. See aTagsCollection below.
+   * @returns a Promise.
    */
-  updateTags: function(aSimpleCbObj, aTagsCollection);
+  updateTags: function(aTagsCollection);
 
   /**
    * If the contact provider is writable, deletes some tags.
    *
-   * @param aSimpleCbObj the callback object that will have functions called on it
-   *                     depending on the outcome of the delete operation.
-   *                     Defined in more detail below.
    * @param aTagsCollection the tags to delete.
+   * @returns a Promise.
    */
-  deleteTags: function(aSimpleCbObj, aTagsCollection);
+  deleteTags: function(aTagsCollection);
 
   /** Statics **/
 
@@ -294,29 +274,5 @@ aRecordChangesCbObj = {
    * a server without persistent search might use this.
    */
   onRecordDump: function(aConnector, aRecords);
-}
-```
-
-```
-aSimpleCbObj = {
-  onSuccess: function(),
-  onError: function(aReason),
-  [optional] onComplete: function(),
-}
-```
-
-```
-aReadRecordsCbObj = {
-  onSuccess: function(aRecords),
-  onError: function(aReason),
-  [optional] onComplete: function(),
-}
-```
-
-```
-aReadTagsCbObj = {
-  onSuccess: function(aTags),
-  onError: function(aReason),
-  [optional] onComplete: function(),
 }
 ```
