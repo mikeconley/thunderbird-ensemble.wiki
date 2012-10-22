@@ -117,7 +117,7 @@ class {
    *
    * @param aIDCollection an optional array of unique IDs for reading in specific records.
    *                      if this array isn't passed, all records should be read.
-   * @returns a Promise, which resolves to the read Records.
+   * @returns a Promise, which resolves to a RecordsCollection of the read Records.
    */
   readRecords: function([optional] aIDCollection);
 
@@ -145,7 +145,7 @@ class {
   /**
    * If the contact provider is writable, writes new tags to it.
    *
-   * @param aTagsCollection the tags to create. See aTagsCollection below.
+   * @param aTagsCollection the tags to create. See TagsCollection below.
    * @returns a Promise.
    */
   createTags: function(aTagsCollection);
@@ -155,14 +155,14 @@ class {
    *
    * @param aTagIDCollection an optional array of unique IDs for reading in specific tags. If
    *                         this isn't passed, all tags are retrieved.
-   * @returns a Promise that resolves to the read Tags.
+   * @returns a Promise that resolves to a TagsCollection of the read Tags.
    */
   readTags: function([optional] aTagIDCollection);
 
   /**
    * If the contact provider is writable, updates some tags.
    *
-   * @param aTagsCollection the tags to update with. See aTagsCollection below.
+   * @param aTagsCollection the tags to update with. See TagsCollection below.
    * @returns a Promise.
    */
   updateTags: function(aTagsCollection);
@@ -243,9 +243,9 @@ class Tag {
 }
 ```
 
-## aRecordsCollection
+## RecordsCollection
 A Backbone Collection for Records.
-## aTagsCollection
+## TagsCollection
 A Backbone Collection for Tags.
 
 ## Callback Objects
