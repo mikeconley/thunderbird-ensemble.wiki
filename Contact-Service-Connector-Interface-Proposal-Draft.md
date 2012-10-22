@@ -276,3 +276,6 @@ aRecordChangesCbObj = {
   onRecordDump: function(aConnector, aRecords);
 }
 ```
+
+## History
+* First draft published - October 22nd, 2012
