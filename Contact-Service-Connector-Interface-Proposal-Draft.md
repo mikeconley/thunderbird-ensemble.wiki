@@ -112,6 +112,13 @@ class {
   init: function();
 
   /**
+   * Called to import records from this contact service.
+   *
+   * @returns a Promise.
+   */
+  read: function();
+
+  /**
    * If the contact provider must be polled for updates, this function will be called
    * periodically by Ensemble to perform the polling. Incoming changes should be sent
    * through the listener defined in the constructor.
