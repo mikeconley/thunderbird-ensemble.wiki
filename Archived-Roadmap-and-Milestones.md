@@ -1,3 +1,5 @@
+**This is outdated information that has been left here in case future work might find it interesting or useful.**
+
 This is a tentative roadmap and set of milestones for the Ensemble project.
 
 This list is likely subject to change since I'm usually pretty bad at predicting the future.
