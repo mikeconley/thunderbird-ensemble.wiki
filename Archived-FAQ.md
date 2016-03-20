@@ -1,5 +1,7 @@
 # FAQ
 
+**This is outdated information that has been left here in case future work might find it interesting or useful.**
+
 This is where I answer questions that have cropped up about the address book.
 
 ## General implementation questions
