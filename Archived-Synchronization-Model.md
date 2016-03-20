@@ -1,3 +1,5 @@
+**This is outdated information that has been left here in case future work might find it interesting or useful.**
+
 Contact synchronization between Ensemble and external contact providers is a key goal of the project.
 
 It's also pretty tricky. There are lots of edge cases to consider, and lots of places where things can go wrong.
