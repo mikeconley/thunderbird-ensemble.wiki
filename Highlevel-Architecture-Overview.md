@@ -1,1 +1,1 @@
-Let's get this party started.
+[[ensemble_architecture_idea.png]]
