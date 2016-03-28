@@ -8,7 +8,7 @@ Here's what I'm proposing, at a very high-level:
 
 Some components are numbered, and I will now attempt to explain each numbered component.
 
-# 1. SharedWorker for Contact Management
+## 1. SharedWorker for Contact Management
 
 I think of this as the core of the new address book. This component is the "grand central station" where all requests to create, read, update or delete contacts will go through.
 
@@ -18,7 +18,7 @@ Note that communication with the SharedWorker by its very nature has to be async
 
 In general, the SharedWorker should listen for messages for creating, reading, updating, and deleting contact records that it's holding in its cache (I'll get to the cache next).
 
-# 2. Storage Cache
+## 2. Storage Cache
 
 The [Mork database](https://developer.mozilla.org/en-US/docs/Mozilla/Tech/Mork) that Thunderbird currently uses for the address book has only one strength that I know of, and that's speed. It is very fast to query it. That's not because Mork is particularly clever, but because the database is loaded into working memory at startup, and all queries occur there; it's essentially an in-memory database.
 
@@ -30,7 +30,7 @@ Periodically then, the SharedWorker will send a current snapshot of the cache to
 
 When Thunderbird starts to be shut down, it's important that we cease all writes to the cache, and then ask the SharedWorker for the last snapshot, which can then be written to disk.
 
-# 3. IFrame with Contacts JS loaded, with no front-end, for accessing Contact data
+## 3. IFrame with Contacts JS loaded, with no front-end, for accessing Contact data
 
 It's important for various components within Thunderbird to access the address book. In order to do that, they'll need to communicate to a part of the address book using something called [XPCOM](https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XPCOM). XPCOM is powerful and also complicated. I'm hoping we won't have to interact much with it for the majority of this project. However, there are certain touchpoints to the rest of Thunderbird where XPCOM communication just cannot be avoided.
 
@@ -40,7 +40,7 @@ For now, what I imagine this component to be is basically an asynchronous, minim
 
 **NOTE**: It's possible that this, as well as the Hidden DOM Window will not be necessary, if the SharedWorker can be accessed directly from the JSM that I talk about in the next section. This is something worth investigating.
 
-# 4. Hidden DOM Window (Singleton)
+## 4. Hidden DOM Window (Singleton)
 
 Thunderbird has something called the Hidden DOM Window that is not visible to users, but is essentially an invisible browser window. HTML can be inserted into that Hidden DOM Window just like any other browser window. How I imagine we expose the SharedWorker to XPCOM is through the Hidden DOM Window.
 
@@ -50,7 +50,7 @@ That singleton code in Thunderbird will likely be a [JSM](https://developer.mozi
 
 **NOTE**: It's possible that this, as well as the IFrame will not be necessary, if the SharedWorker can be accessed directly from the JSM. This is something worth investigating.
 
-# 5. Persistent Storage
+## 5. Persistent Storage
 
 Because the JSM is privileged, it also means it has access to the disk, which means it can be used to retrieve (and persist) the contacts records to whatever storage format we end up deciding on (I'm still rooting for a JSON file, maybe gzipped or something).
 
@@ -58,10 +58,15 @@ This is something that I think we might want to iron out up front - I have a hig
 
 I want the team's input on this to get their thoughts.
 
-# 6. Contacts Tabs
+## 6. Contacts Tabs
 
 The new address book should open in a tab instead of a window, and that tab should render web content (XHTML, JS, CSS). Getting access to the contacts to render should be straight forward assuming the tab can talk to the SharedWorker.
 
 I suspect that something like React will be useful as a framework for implementing this front-end. I also suspect the Flux pattern will be useful for how updates are sent to the SharedWorker, and then broadcast to all contact tabs (since there might be many open at one time, as well as other things that want to hear updates about contacts).
 
+# Big questions to get answered
 
+1. Can a SharedWorker hosted at a chrome:// URI be accessed from another page at a chrome:// URI? How about from a JSM?
+2. What does the contact schema look like?
+3. Suppose we have 500 contacts in the address book. Given the schema from 2, how quickly can we read this data in from a (compressed?) JSON file and do a linear search through it? How about with 5000 contacts? How about with 50,000 contacts? What are the performance characteristics as we increase the number of contacts?
+4. What is the minimal API surface that the XPCOM components will need from the new address book?
