@@ -38,6 +38,8 @@ I think I've devised a way of exposing our SharedWorker for Contact Management t
 
 For now, what I imagine this component to be is basically an asynchronous, minimal-as-possible API to the SharedWorker for [those bits of Thunderbird that will need to talk over XPCOM](https://github.com/mikeconley/thunderbird-ensemble/wiki/Big-Missing-Pieces#thunderbird-integration-points---must-be-made-asynchronous). This should probably also be used to act as the "pipe" between the SharedWorker's Storage Cache to the on-disk persistent storage that will be read from at address book initialization (I'll get to that in section 5).
 
+**NOTE**: It's possible that this, as well as the Hidden DOM Window will not be necessary, if the SharedWorker can be accessed directly from the JSM that I talk about in the next section. This is something worth investigating.
+
 # 4. Hidden DOM Window (Singleton)
 
 Thunderbird has something called the Hidden DOM Window that is not visible to users, but is essentially an invisible browser window. HTML can be inserted into that Hidden DOM Window just like any other browser window. How I imagine we expose the SharedWorker to XPCOM is through the Hidden DOM Window.
@@ -45,6 +47,8 @@ Thunderbird has something called the Hidden DOM Window that is not visible to us
 What I imagine is that, on address book initialization, a <script> tag will be loaded into the Hidden DOM Window which will load the minimal XPCOM API surface I talked about in section 4. We will need some singleton code in Thunderbird to do this, and this is probably the entrypoint from which Thunderbird will be initializing the entire address book service.
 
 That singleton code in Thunderbird will likely be a [JSM](https://developer.mozilla.org/en-US/docs/Mozilla/JavaScript_code_modules). JSM's are privileged, and what I think should be possible is that the JSM can communicate to the Hidden DOM Window to call the API functions for the XPCOM services. We can then expose the JSM to XPCOM, and this is what the XPCOM-relying bits of Thunderbird will talk to.
+
+**NOTE**: It's possible that this, as well as the IFrame will not be necessary, if the SharedWorker can be accessed directly from the JSM. This is something worth investigating.
 
 # 5. Persistent Storage
 
