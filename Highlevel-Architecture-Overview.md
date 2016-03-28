@@ -44,7 +44,7 @@ For now, what I imagine this component to be is basically an asynchronous, minim
 
 Thunderbird has something called the Hidden DOM Window that is not visible to users, but is essentially an invisible browser window. HTML can be inserted into that Hidden DOM Window just like any other browser window. How I imagine we expose the SharedWorker to XPCOM is through the Hidden DOM Window.
 
-What I imagine is that, on address book initialization, a <script> tag will be loaded into the Hidden DOM Window which will load the minimal XPCOM API surface I talked about in section 4. We will need some singleton code in Thunderbird to do this, and this is probably the entrypoint from which Thunderbird will be initializing the entire address book service.
+What I imagine is that, on address book initialization, a `<script>` tag will be loaded into the Hidden DOM Window which will load the minimal XPCOM API surface I talked about in section 4. We will need some singleton code in Thunderbird to do this, and this is probably the entrypoint from which Thunderbird will be initializing the entire address book service.
 
 That singleton code in Thunderbird will likely be a [JSM](https://developer.mozilla.org/en-US/docs/Mozilla/JavaScript_code_modules). JSM's are privileged, and what I think should be possible is that the JSM can communicate to the Hidden DOM Window to call the API functions for the XPCOM services. We can then expose the JSM to XPCOM, and this is what the XPCOM-relying bits of Thunderbird will talk to.
 
