@@ -30,4 +30,34 @@ Periodically then, the SharedWorker will send a current snapshot of the cache to
 
 When Thunderbird starts to be shut down, it's important that we cease all writes to the cache, and then ask the SharedWorker for the last snapshot, which can then be written to disk.
 
+# 3. IFrame with Contacts JS loaded, with no front-end, for accessing Contact data
+
+It's important for various components within Thunderbird to access the address book. In order to do that, they'll need to communicate to a part of the address book using something called [XPCOM](https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XPCOM). XPCOM is powerful and also complicated. I'm hoping we won't have to interact much with it for the majority of this project. However, there are certain touchpoints to the rest of Thunderbird where XPCOM communication just cannot be avoided.
+
+I think I've devised a way of exposing our SharedWorker for Contact Management to XPCOM, and that's through the Hidden DOM Window (which I'll talk about in the next section).
+
+For now, what I imagine this component to be is basically an asynchronous, minimal-as-possible API to the SharedWorker for [those bits of Thunderbird that will need to talk over XPCOM](https://github.com/mikeconley/thunderbird-ensemble/wiki/Big-Missing-Pieces#thunderbird-integration-points---must-be-made-asynchronous). This should probably also be used to act as the "pipe" between the SharedWorker's Storage Cache to the on-disk persistent storage that will be read from at address book initialization (I'll get to that in section 5).
+
+# 4. Hidden DOM Window (Singleton)
+
+Thunderbird has something called the Hidden DOM Window that is not visible to users, but is essentially an invisible browser window. HTML can be inserted into that Hidden DOM Window just like any other browser window. How I imagine we expose the SharedWorker to XPCOM is through the Hidden DOM Window.
+
+What I imagine is that, on address book initialization, a <script> tag will be loaded into the Hidden DOM Window which will load the minimal XPCOM API surface I talked about in section 4. We will need some singleton code in Thunderbird to do this, and this is probably the entrypoint from which Thunderbird will be initializing the entire address book service.
+
+That singleton code in Thunderbird will likely be a [JSM](https://developer.mozilla.org/en-US/docs/Mozilla/JavaScript_code_modules). JSM's are privileged, and what I think should be possible is that the JSM can communicate to the Hidden DOM Window to call the API functions for the XPCOM services. We can then expose the JSM to XPCOM, and this is what the XPCOM-relying bits of Thunderbird will talk to.
+
+# 5. Persistent Storage
+
+Because the JSM is privileged, it also means it has access to the disk, which means it can be used to retrieve (and persist) the contacts records to whatever storage format we end up deciding on (I'm still rooting for a JSON file, maybe gzipped or something).
+
+This is something that I think we might want to iron out up front - I have a high-degree of confidence that we can get the right performance and simplicity characteristics if we use a JSON file to store the contacts on the disk. I think SQLite is not a great choice, even though the JSM would have access to this. [There are a myriad of reasons not to use SQLite](https://wiki.mozilla.org/Performance/Avoid_SQLite_In_Your_Next_Firefox_Feature). I also can't think of any great reasons why SQLite would be any better than a JSON file, so that's why I'm leaning this way so heavily.
+
+I want the team's input on this to get their thoughts.
+
+# 6. Contacts Tabs
+
+The new address book should open in a tab instead of a window, and that tab should render web content (XHTML, JS, CSS). Getting access to the contacts to render should be straight forward assuming the tab can talk to the SharedWorker.
+
+I suspect that something like React will be useful as a framework for implementing this front-end. I also suspect the Flux pattern will be useful for how updates are sent to the SharedWorker, and then broadcast to all contact tabs (since there might be many open at one time, as well as other things that want to hear updates about contacts).
+
 
